@@ -1,0 +1,13 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# OneDrive / Cloud Sync conflict copies
+*-DESKTOP-*.md
+*-LAPTOP-*.md
+
+# Logs
+*.log
