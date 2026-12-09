@@ -11,7 +11,12 @@
 2. **작업 폴더·Git 환경 점검:**
    - 현재 프로젝트 폴더가 OneDrive/Dropbox 등 클라우드 동기화 경로 내부라면 동기화 충돌 사본(`파일-PC이름.md`) 위험이 있음을 안내하고, 실제 본 프로젝트는 동기화 폴더 밖 사용을 권장한다.
    - `.git`이 존재하지 않으면 사용자 확인 후 `git init` + `.gitignore` + 초기 커밋을 수행해 변경 추적·범위 검증 기반을 만든다.
-3. **협업 허브 점검:**
+3. **타 PC 이식성 — Gemini 권장 플러그인 설치 점검 및 권고:**
+   - 현재 PC 환경에 아래 권장 플러그인이 설치되어 있는지 확인하고 미설치 항목을 안내한다.
+     - **마켓플레이스 권장 3종:** `Context7`(최신 공식 문서 조회), `Elephant-Goldfish Model (egm)`(제3자 문서·설계 리뷰), `CodeRabbit`(코드 거버넌스 검수) → 미설치 시 마켓플레이스 카드를 띄워 1클릭 설치를 권고한다.
+     - **로컬 커스텀 플러그인:** `multi-ai-pm` (`~/.gemini/config/plugins/multi-ai-pm/`) → 미설치 시 사용자 허락을 받아 직접 설치를 제안한다.
+   - 사용자가 일부 설치를 건너뛰어도 협업은 정상 진행하되, 현재 PC의 실제 설치 상태만 `_ai_hub/00_plan/AI_CAPABILITIES.md`에 정확히 반영한다.
+4. **협업 허브 점검:**
    - `_ai_hub/`와 `_ai_hub/00_plan/STATUS.md`가 이미 있으면 `STATUS.md`·`AI_CAPABILITIES.md` 기준 현재 진행 단계와 대기·미검수 작업을 짧게 브리핑한다.
    - 아직 없으면 `_ai_hub/` 표준 구조와 초기 지침 파일(`CLAUDE.md`, `GPT.md`, 템플릿, `STATUS.md`, `AI_CAPABILITIES.md`, `AI_DISPATCH_POLICY.md`, `DECISION_LOG.md`) 생성 여부를 안내한다.
 
