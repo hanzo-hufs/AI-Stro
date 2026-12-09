@@ -4,7 +4,7 @@
 
 - **프로젝트명:** AI_Connect_TEST (멀티 AI 협업 체제 사전 테스트 및 초기 셋업 키트 제작)
 - **최종 업데이트:** 2026-12-10
-- **현재 단계:** 5단계(v2 셋업 키트 완성 + Git 초기화 + 2차 병렬 테스트 `TASK-003`/`TASK-004` 발행 완료) → 실무진 동시 실행 대기
+- **현재 단계:** **6단계 완료** — 최종 초기 셋업 키트(v2.1) + 재사용 가이드(`README_SETUP.md`) 구축 및 1·2차 병렬 테스트 전수 검수 완료
 
 ---
 
@@ -12,10 +12,10 @@
 
 | 작업 ID | 담당 AI | 제목 | 상태 | 지시서 경로 | 보고서 경로 | 비고 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `TASK-001` | `claude` | 누락 없는 보고서 표준 및 Claude Code 협업 규칙 검토 | `검수완료` | `_ai_hub/claude/tasks/TASK-001.md` | `_ai_hub/claude/reports/TASK-001_report.md` | 1차 테스트 통과 |
-| `TASK-002` | `codex` | 누락 검증 체계 및 Codex 병렬 실행 안정성 검토 | `검수완료` | `_ai_hub/codex/tasks/TASK-002.md` | `_ai_hub/codex/reports/TASK-002_report.md` | 1차 테스트 통과 |
-| `TASK-003` | `claude` | v2 셋업 키트·의사결정 로그 검토 및 Claude Code 설치 플러그인 인벤토리 보고 | `발행됨` | `_ai_hub/claude/tasks/TASK-003.md` | `_ai_hub/claude/reports/TASK-003_report.md` | `TASK-004`와 병렬 실행 (`ECC: NONE`) |
-| `TASK-004` | `codex` | v2 셋업 키트·의사결정 로그 검토 및 Codex 플러그인(`superpowers`·`Playwright`) 자가 설치·인벤토리 보고 | `발행됨` | `_ai_hub/codex/tasks/TASK-004.md` | `_ai_hub/codex/reports/TASK-004_report.md` | `TASK-003`과 병렬 실행 |
+| `TASK-001` | `claude` | 누락 없는 보고서 표준 및 Claude Code 협업 규칙 검토 | `검수완료` | `_ai_hub/claude/tasks/TASK-001.md` | `_ai_hub/claude/reports/TASK-001_report.md` | 1차 병렬 테스트 통과 |
+| `TASK-002` | `codex` | 누락 검증 체계 및 Codex 병렬 실행 안정성 검토 | `검수완료` | `_ai_hub/codex/tasks/TASK-002.md` | `_ai_hub/codex/reports/TASK-002_report.md` | 1차 병렬 테스트 통과 |
+| `TASK-003` | `claude` | v2 셋업 키트·의사결정 로그 검토 및 Claude Code 설치 플러그인 인벤토리 보고 | `검수완료` | `_ai_hub/claude/tasks/TASK-003.md` | `_ai_hub/claude/reports/TASK-003_report.md` | 2차 병렬 테스트 통과 (실측 인벤토리·v2.1 반영 완료) |
+| `TASK-004` | `codex` | v2 셋업 키트·의사결정 로그 검토 및 Codex 플러그인(`superpowers`·`Playwright`) 자가 설치·인벤토리 보고 | `검수완료` | `_ai_hub/codex/tasks/TASK-004.md` | `_ai_hub/codex/reports/TASK-004_report.md` | 2차 병렬 테스트 통과 (`superpowers` 7.0.1 & `Playwright MCP 0.0.86` 설치·검증 완료) |
 
 ---
 
