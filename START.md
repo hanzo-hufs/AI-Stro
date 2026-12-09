@@ -32,31 +32,50 @@
 3. **로컬 키트 존재 여부 확인 (`v3.*` 진행 시):**
    - 현재 폴더에 `kit/roles/`, `kit/adapters/`, `kit/routers/`, `kit/templates/`, `kit/VERSION`이 모두 존재하고 `kit/VERSION`이 `3.`으로 시작하면 다운로드를 생략하고 로컬 `kit/`을 사용한다.
 4. **GitHub 키트 다운로드 (공식 소스: `https://github.com/hanzo-hufs/AI_Connect_TEST`):**
-   - **Windows (PowerShell) — 정식 태그 선택·다운로드·배치·정리:**
+   - **사전 방어:** 이미 `kit/` 폴더가 존재하면 덮어쓰지 않고 중단해 사용자에게 기존 `kit/` 교체·백업·유지 중 선택받는다. 또한 원격 조회 실패와 정식 `v3.*` 태그 0개를 구분해 안내한다.
+   - **Windows (PowerShell) — 실행별 고유 임시 폴더 + `try/finally` 정리 + 검증 배치:**
      ```powershell
+     if (Test-Path -LiteralPath 'kit') { throw '이미 kit/ 폴더가 존재합니다. 기존 키트 처리 방식을 사용자에게 먼저 확인하세요.' }
      $repo = 'https://github.com/hanzo-hufs/AI_Connect_TEST'
      $tag = $null
      if (Get-Command git -ErrorAction SilentlyContinue) {
-       $tag = git ls-remote --tags --refs "$repo.git" 'v3.*' |
+       $rawTags = git ls-remote --tags --refs "$repo.git" 'v3.*' 2>&1
+       if ($LASTEXITCODE -ne 0) { throw "원격 태그 조회 실패(네트워크/샌드박스 확인 필요): $rawTags" }
+       $tag = $rawTags |
          ForEach-Object { ($_ -split 'refs/tags/')[1] } |
-         Where-Object { $_ -match '^v\d+\.\d+(\.\d+)?$' } |
+         Where-Object { $_ -match '^v3\.\d+(\.\d+)?$' } |
          Sort-Object { [version]($_.TrimStart('v')) } -Descending |
          Select-Object -First 1
      }
      if (-not $tag) { $tag = 'v3.0' }
-     curl.exe -fsSL "$repo/archive/refs/tags/$tag.zip" -o .kit_tmp.zip
-     if ($LASTEXITCODE -ne 0) { throw "키트 다운로드 실패: $tag" }
-     Expand-Archive -LiteralPath .kit_tmp.zip -DestinationPath .kit_tmp
-     $src = Get-ChildItem -LiteralPath .kit_tmp -Directory | Select-Object -First 1
-     if (-not (Test-Path -LiteralPath (Join-Path $src.FullName 'kit\roles\ROLE_HEAD.md'))) { throw "이 버전에는 kit/ 이 없습니다: $($src.Name)" }
-     Copy-Item -LiteralPath (Join-Path $src.FullName 'kit') -Destination . -Recurse -Force
-     Remove-Item -LiteralPath .kit_tmp, .kit_tmp.zip -Recurse -Force
+     $runTmp = ".kit_tmp_$([guid]::NewGuid().ToString('N'))"
+     $zipPath = "$runTmp.zip"
+     try {
+       curl.exe -fsSL "$repo/archive/refs/tags/$tag.zip" -o $zipPath
+       if ($LASTEXITCODE -ne 0) { throw "키트 다운로드 실패(태그 존재 여부 확인): $tag" }
+       Expand-Archive -LiteralPath $zipPath -DestinationPath $runTmp
+       $src = Get-ChildItem -LiteralPath $runTmp -Directory | Select-Object -First 1
+       $kitSrc = Join-Path $src.FullName 'kit'
+       foreach ($req in @('VERSION','roles\ROLE_HEAD.md','roles\ROLE_BODY.md','adapters\adapter-claude.md','routers\router-CLAUDE.md','templates\report_template.md')) {
+         if (-not (Test-Path -LiteralPath (Join-Path $kitSrc $req))) { throw "키트 구조 검증 실패(누락: $req): $($src.Name)" }
+       }
+       Copy-Item -LiteralPath $kitSrc -Destination 'kit' -Recurse
+     } finally {
+       Remove-Item -LiteralPath $runTmp, $zipPath -Recurse -Force -ErrorAction SilentlyContinue
+     }
      ```
-   - **macOS / Linux (POSIX):**
+   - **macOS / Linux (POSIX) — 전송·추출 분리 + `trap` 자동 정리:**
      ```bash
+     set -euo pipefail
+     [ -e kit ] && { echo "이미 kit/ 폴더가 존재합니다."; exit 1; }
      tag=v3.0
-     curl -fsSL "https://github.com/hanzo-hufs/AI_Connect_TEST/archive/refs/tags/$tag.tar.gz" \
-       | tar -xz --strip-components=1 "AI_Connect_TEST-${tag#v}/kit"
+     tmp_dir="$(mktemp -d .kit_tmp_XXXXXX)"
+     trap 'rm -rf "$tmp_dir"' EXIT
+     curl -fsSL "https://github.com/hanzo-hufs/AI_Connect_TEST/archive/refs/tags/$tag.tar.gz" -o "$tmp_dir/kit.tar.gz"
+     tar -xzf "$tmp_dir/kit.tar.gz" -C "$tmp_dir"
+     src_kit="$(find "$tmp_dir" -maxdepth 2 -type d -name kit | head -n 1)"
+     [ -f "$src_kit/roles/ROLE_HEAD.md" ] || { echo "키트 구조 검증 실패"; exit 1; }
+     cp -R "$src_kit" ./kit
      ```
    - **오프라인·샌드박스 폴백:** 네트워크나 명령 실행이 차단되면 우회하지 말고 위 PowerShell(또는 POSIX) 명령을 그대로 사용자에게 제시해 직접 실행하도록 안내한 뒤 진행한다.
 

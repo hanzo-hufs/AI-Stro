@@ -4,7 +4,7 @@
 
 - **프로젝트명:** AI_Connect_TEST (v3.0 능동적 동적 역할 체제 개발 — `v3` 브랜치)
 - **최종 업데이트:** 2026-12-10
-- **현재 단계:** **Phase 3 (v3.0 보완 반영 + Codex 교차 검증)** — `TASK-005` 지적 사항 전면 반영 완료, `TASK-006`(Codex 실측 검증·교차 감사) 발행 완료
+- **현재 단계:** **Phase 3 완료** (`TASK-005`·`TASK-006` 전수 검수 및 보완 반영 완료) → **Phase 4 (4세션 실전 파일럿 테스트)** 진입 승인 대기
 
 ---
 
@@ -17,7 +17,7 @@
 | `TASK-003` | `claude` | v2 셋업 키트·의사결정 로그 검토 및 Claude Code 설치 플러그인 인벤토리 보고 | `검수완료` | `_ai_hub/claude/tasks/TASK-003.md` | `_ai_hub/claude/reports/TASK-003_report.md` | v2→v2.1 2차 테스트 통과 |
 | `TASK-004` | `codex` | v2 셋업 키트·의사결정 로그 검토 및 Codex 플러그인(`superpowers`·`Playwright`) 자가 설치·인벤토리 보고 | `검수완료` | `_ai_hub/codex/tasks/TASK-004.md` | `_ai_hub/codex/reports/TASK-004_report.md` | v2→v2.1 2차 테스트 통과 |
 | `TASK-005` | `claude` | v3.0 동적 역할 아키텍처 및 ECC 정합성 심층 감사 | `검수완료` | `_ai_hub/claude/tasks/TASK-005.md` | `_ai_hub/claude/reports/TASK-005_report.md` | `Fable 5.2` 실행, 전면 보완 완료 |
-| `TASK-006` | `codex` | v3.0 GitHub 다운로드 스크립트 실측 검증 및 Codex 관점 교차 감사 | `발행됨` | `_ai_hub/codex/tasks/TASK-006.md` | `_ai_hub/codex/reports/TASK-006_report.md` | `TASK-005` §6 이관(`DEC-12`), `GPT-6.2 Sol + high` 권장 |
+| `TASK-006` | `codex` | v3.0 GitHub 다운로드 스크립트 실측 검증 및 Codex 관점 교차 감사 | `검수완료` | `_ai_hub/codex/tasks/TASK-006.md` | `_ai_hub/codex/reports/TASK-006_report.md` | `GPT-6.2 Sol + high` 실행, 스크립트·프로토콜 6건 보완 완료 |
 
 ---
 

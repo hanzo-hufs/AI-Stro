@@ -25,10 +25,10 @@
 
 ## 3. 타 PC 이식성 — 권장 플러그인 점검 및 설치 권고
 
-초기화 시 `~/.codex/`, `codex plugin list`, `codex mcp list`를 읽기 전용으로 확인해 아래 권장 도구 설치 여부를 점검한다:
+초기화 시 `~/.codex/`, `codex plugin list`, `codex mcp list`를 읽기 전용으로 확인해 아래 권장 도구 설치 여부를 점검한다 *(※ 명령 실행 실패·권한 오류와 실제 미설치를 구분해 기록한다)*:
 - **`superpowers`:** 미설치 시 `codex plugin add superpowers@openai-curated-remote` (또는 `/plugins`에서 설치) 권고
-- **`playwright` MCP:** 미설치 시 `codex mcp add playwright -- npx.cmd --yes @playwright/mcp@latest --headless --isolated` 권고
-- **미설치 폴백:** 미설치 상태에서도 일반 구현·테스트·문서 작업은 정상 수행하며 실제 설치 상태를 `ROSTER.md`에 반영한다.
+- **`playwright` MCP:** 미설치 시 등록 권고 — Windows: `codex mcp add playwright -- npx.cmd --yes @playwright/mcp@0.0.86 --headless --isolated` / macOS·Linux: `codex mcp add playwright -- npx --yes @playwright/mcp@0.0.86 --headless --isolated` *(최신 버전 사용 시 검증 후 버전을 `ROSTER.md`에 기록)*
+- **미설치 폴백:** 미설치 상태에서도 일반 구현·테스트·문서 작업은 정상 수행하며 실제 설치·호출 가능 상태를 `ROSTER.md`에 반영한다.
 
 ---
 
