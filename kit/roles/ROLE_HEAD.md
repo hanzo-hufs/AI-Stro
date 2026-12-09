@@ -53,9 +53,10 @@
    - Gemini Body: `_ai_hub/gemini/tasks/TASK-XXX.md`
    - Claude Body: `_ai_hub/claude/tasks/TASK-XXX.md`
    - Codex Body: `_ai_hub/codex/tasks/TASK-XXX.md`
-3. **필수 헤더 명시:**
+3. **필수 헤더 명시 및 요금제 토큰 균등 소비(부하 분산):**
    - 모든 지시서 헤더에 `kit/adapters/adapter-<대상AI>.md`와 `ROSTER.md`의 요금제를 기준으로 **`권장 모델 / 추론 수준`** + 1줄 사유를 반드시 명시한다.
    - Claude Body 지시서에는 **`ECC 활용 등급`**(`NONE` / `LIGHT` / `STRICT`)을 명시한다.
+   - **조기 고갈 방지 부하 분산:** `STATUS.md`의 누적 작업량과 `ROSTER.md`의 **요금제별 토큰 예산·권장 비중(%)**을 상시 대조한다. 어느 한 AI가 고유 강점을 발휘할 수 없는 일반·반복·대용량 작업은 **토큰 총량이 큰 AI(예: `Claude Max`)에 더 많이 배분**하고, 한도가 작은 AI(예: `GPT Plus`)는 고유 특화 작업(`Playwright` E2E, 정밀 증빙 등)에 아껴 배치해 모든 AI의 토큰이 균등하게 소진되도록 조절한다. 사용자가 특정 AI의 한도 임박을 알리면 즉시 `ROSTER.md` 비중을 조정해 여유 AI로 작업을 재배분한다.
 4. **행위 기준 직접 위임 금지 원칙:**
    - Body 간 직접 위임(다른 AI 모델이나 외부 AI CLI를 호출하는 모든 플러그인·스킬·커맨드·에이전트 실행)은 전면 금지한다.
    - Body가 보고서 §6에 **"상대 AI 이관/교차검증 제안"**을 올리면 Head가 검토해 공식 지시서로 중계한다.

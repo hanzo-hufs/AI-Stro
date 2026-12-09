@@ -40,7 +40,7 @@
 | **고난도** *(대형 아키텍처 Head·다파일 구현·ECC `STRICT`)* | `Opus + high` | `Sonnet + high` 또는 `Opus + medium` |
 | **초고난도 / 초장기 에이전트** *(대규모 설계 개편·심층 감사·극난도 디버깅)* | `Opus + xhigh` *(필요 시 `max`)* 또는 **`Fable` (`Fable 5.2` 등)** | `Opus + high` *(핵심 작업 한정)* |
 
-> **2세션 한도 유의:** Claude가 Head와 Body 2세션을 동시에 운용할 때는 같은 계정의 사용량 한도를 공유하므로, 경량·표준 작업은 `Sonnet`/`Opus medium`으로 조절하고 고난도 작업에만 `Opus high`/`Fable`을 집중 배정한다.
+> **토큰 예산 비중 & 2세션 한도 유의:** `Claude Max`는 3개 AI 중 토큰 총량이 압도적으로 크므로(`대`, 권장 비중 약 50~60%) 일반·반복·대용량 구현을 적극 흡수해 타 AI의 조기 고갈을 방지한다. 단, Head와 Body 2세션을 동시에 운용할 때는 같은 계정 한도를 공유하므로 경량·표준 작업은 `Sonnet`/`Opus medium`으로 조절하고 고난도 작업에만 `Opus high`/`Fable`을 집중 배정한다.
 
 ---
 

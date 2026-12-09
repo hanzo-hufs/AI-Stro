@@ -41,7 +41,7 @@
 | **고난도** *(복합 로직·심층 디버깅·스트레스 테스트 Head)* | `GPT-6.2 Sol + high` 또는 **`Astra + low/medium`** *(Plus 한도 대비 고효율)* | `GPT-6.2 Astra + high` |
 | **초고난도** *(핵심 모듈·복잡한 멀티파일 난제 한정)* | `GPT-6.2 Astra + high` *(예외적 초난제에만 `Astra + extra high`)* | `GPT-6.2 Astra + extra high` |
 
-> **Plus 한도 주의:** `ChatGPT Plus` 요금제에서 Codex가 Head와 Body 2세션을 동시에 맡으면 한도가 빠르게 소모되므로, `Sol + medium/high`를 주력으로 두고 `Astra`는 꼭 필요한 고난도 지시서에만 배정한다.
+> **토큰 예산 비중 & Plus 한도 주의:** `ChatGPT Plus`는 토큰 총량이 상대적으로 보수적이므로(`소`, 권장 비중 약 15~25%) 보일러플레이트·반복 작업은 한도가 큰 AI(`Claude Max` 등)에 넘기고, `Playwright` E2E·정밀 증빙·핵심 국소 구현 등 Codex 고유 강점 작업에 집중 배분한다. 또한 `Plus`에서 2세션 동시 운용 시 한도가 빠르게 소모되므로 `Sol + medium/high`를 주력으로 두고 `Astra`는 꼭 필요한 고난도 지시서에만 배정한다.
 
 ---
 

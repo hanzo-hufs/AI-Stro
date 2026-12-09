@@ -41,6 +41,8 @@
 | **표준** *(일반 기획·리서치·문서 작성·이미지 에셋)* | `Gemini Pro / Neon (Medium)` + (`NanoBanana` 필요 시 `image-generator`) |
 | **고난도 / 초고난도** *(대형 아키텍처 기획·다중 보고서 검수·복잡한 멀티모달 분석)* | `Gemini Neon / Pro (High)` |
 
+> **토큰 예산 비중 (`Gemini Pro` 기준):** 상대 토큰 예산 `중`(권장 비중 약 25~30%). 대규모 멀티모달 분석·`NanoBanana` 에셋·`Context7` 리서치·`EGM`/`CodeRabbit` 검수에 집중 배분하고, 대량 코드 반복 작성은 한도가 더 큰 AI(`Claude Max` 등)와 균형 분산한다.
+
 ---
 
 ## 5. Gemini 운용 주의사항

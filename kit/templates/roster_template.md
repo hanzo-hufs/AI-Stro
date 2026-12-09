@@ -9,13 +9,15 @@
 
 ---
 
-## 1. 구독 요금제 및 모델 티어 프로필
+## 1. 구독 요금제 · 토큰 예산 비중 · 모델 티어 프로필
 
-| AI | 현재 구독 요금제 | 참조 어댑터 | 비고 (한도 유의사항) |
-| :--- | :--- | :--- | :--- |
-| **Gemini (Antigravity)** | `Gemini Pro` | `kit/adapters/adapter-gemini.md` | |
-| **Claude Code** | `Claude Max` | `kit/adapters/adapter-claude.md` | *(2세션 동시 운용 시 계정 한도 공유)* |
-| **Codex (GPT)** | `ChatGPT Plus` | `kit/adapters/adapter-codex.md` | *(Plus 한도 절약: `Sol` 기본, `Astra` 선별)* |
+> **토큰 균등 소비 원칙:** 특정 AI만 먼저 한도가 고갈되지 않도록 요금제별 상대 토큰 총량에 비례해 작업량을 배분합니다. 요금제나 잔여 한도가 바뀌면 Head가 이 표를 즉시 갱신합니다.
+
+| AI | 현재 구독 요금제 | 상대 토큰 예산 | 권장 작업 비중 | 참조 어댑터 | 비고 (한도·운영 유의사항) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Claude Code** | `Claude Max` | **대 (High)** | **약 50~60%** | `kit/adapters/adapter-claude.md` | 여유 한도 최대 → 다파일 구현·반복 작업·2세션 주력 흡수 |
+| **Gemini (Antigravity)** | `Gemini Pro` | **중 (Medium)** | **약 25~30%** | `kit/adapters/adapter-gemini.md` | 기획·리서치(`Context7`)·리뷰(`EGM`)·`NanoBanana` 에셋 |
+| **Codex (GPT)** | `ChatGPT Plus` | **소 (Low)** | **약 15~25%** | `kit/adapters/adapter-codex.md` | 한도 절약 최우선 → `Playwright` E2E·정밀 증빙 등 고유 강점 집중 (`Sol` 기본) |
 
 ---
 
