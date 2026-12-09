@@ -45,6 +45,7 @@
 
 ## 5. Gemini 운용 주의사항
 
-- **자동 로드 충돌 방지:** Antigravity는 루트 `GEMINI.md`를 자동 로드하므로, 루트 `GEMINI.md`는 반드시 얇은 라우터로 유지하고 실제 역할은 `ROLE_HEAD.md` / `ROLE_BODY.md`로 제어한다.
-- **2세션 분리 시:** Gemini가 `Head`이면서 `NanoBanana` 이미지 생성 등 `Body` 작업도 맡을 때는 **반드시 별도 Antigravity 대화(세션 2)**를 열어 `ROLE_BODY.md`를 수행한다.
+- **자동 로드 충돌 방지:** Antigravity는 루트 `GEMINI.md`를 자동 로드하므로, 새 프로젝트 루트의 `GEMINI.md`는 `kit/routers/router-GEMINI.md`를 복사한 얇은 라우터로 유지하고 실제 역할은 `ROLE_HEAD.md` / `ROLE_BODY.md`로 제어한다.
+- **2세션 분리 시:** Antigravity의 별도 대화 2개는 독립 컨텍스트를 유지한다. Gemini가 `Head`이면서 `NanoBanana` 이미지 생성 등 `Body` 작업도 맡을 때는 **반드시 별도 대화(세션 2)**를 열어 `ROLE_BODY.md`를 수행한다.
 - **이미지 산출물 경로:** Body 세션이 생성한 이미지는 지시서의 `프로젝트 워크스페이스 생성/수정 허용 경로`(예: `assets/images/...`)에 복사·저장하고 보고서 §3에 경로를 증빙한다.
+- **직접 위임 금지:** 다른 AI 모델이나 CLI를 직접 호출·위임하지 않으며, 상대 AI가 유리한 작업은 보고서 §6 이관 제안으로 중계한다.

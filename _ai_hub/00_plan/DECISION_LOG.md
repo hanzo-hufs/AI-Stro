@@ -33,6 +33,8 @@
 | `DEC-15` | **ECC 활용 등급 및 번들 훅 운영 원칙** | Claude 지시서에 `ECC 활용 등급`(`NONE`/`LIGHT`/`STRICT`) 명시. 실측 반영해 `/tdd` 제거 → `tdd-workflow`·`tdd-guide`·`/*-test`·`/code-review`·`/security-scan`(AgentShield)·`/build-fix`로 정정. ECC 번들 훅 개입 시 우회 금지·근거 제시 후 §5 기록 | 토큰 과소비·존재하지 않는 명령 지시·훅 충돌 예방 |
 | `DEC-16` | **역량 레지스트리 등재 범위** | `AI_CAPABILITIES.md`는 **로컬 설치 도구**와 **앱·계정 의존 기능**을 분리 등재하고, 비활성 플러그인(`codex2claude` 등)은 제외 | 실용성과 타 PC 이식 시 투명성 동시 확보 |
 | `DEC-17` | **테스트 폴더 OneDrive 예외 수용 및 전역 설치 예외** | 본 사전 테스트 폴더(`AI_Connect_TEST`)는 OneDrive 내부 위치 예외를 수용하되 실제 프로젝트는 외부 권장. 프로젝트 의존성 변경은 단독 배정, 사용자 전역 플러그인/MCP 설치는 지시서에 경로 명시 시 허용(동일 설정 파일 동시 쓰기 직렬화). v1→v2 마이그레이션 마커 부여는 Gemini 소유 | 테스트 현실성과 문서 규칙 간 불일치 제거 |
+| `DEC-18` | **v3.0 능동적 동적 역할 체제 및 100% 세션 분리 원칙** | `START.md` 단일 진입점 + GitHub `v3.*` 최신 정식 태그 자동 다운로드(`README.md` 버전 지표로 요청 시 `v2.1` 선택 가능) + 6대 영역 80%↑ 인터뷰(통과: 5개↑ 확정, 영역 1·3 필수) + Head 고감도 세부 컨펌 + `_ai_hub/{gemini,claude,codex}/` 3대 워크스페이스 고정 + **Head 세션과 Body 세션 예외 없는 100% 분리** | 주제·요금제·AI 특화 무기(NanoBanana, ECC, Playwright)에 맞춘 능동 편성 및 작업 일관성·제3자 검수 순수성 확보 |
+| `DEC-19` | **TASK-005 ECC 감사 반영 (충돌 회피·운영 정책·모델 3필드)** | ① Windows 자동 로드 충돌 회피용 파일명 개명(`adapter-*.md`, `router-*.md`) ② 개발 저장소 루트 3파일은 v2.1 운영용 유지(`README.md` 명시, 새 프로젝트만 `kit/routers/` 배포) ③ Claude ECC 훅 환경 변수는 기본값 유지 후 Phase 4 실측 계측으로 재검토 ④ 보고서 헤더에 **권장 모델 / 실제 수행 모델·추론 수준 / 일치 여부 3필드** 의무화 ⑤ 행위 기준 타 AI 직접 위임 금지 확대 및 작업 점유 표식(`IN-PROGRESS`)·`kit/templates/` 단일 정본화 | `TASK-005`(Claude Fable 5.2 + ECC 원문 대조 감사)의 실측 발견을 Phase 4 전에 선제 해결 |
 
 ---
 

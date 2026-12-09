@@ -5,6 +5,9 @@ desktop.ini
 *.tmp
 *.bak
 
+# Kit bootstrap temp files (E-10)
+.kit_tmp*
+
 # OneDrive / Cloud Sync conflict copies
 *-DESKTOP-*.md
 *-LAPTOP-*.md

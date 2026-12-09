@@ -1,7 +1,7 @@
 # 프로젝트 역할 편성표 (ROSTER)
 
 > **관리 규칙:** 부트스트랩 시 최초 생성하며, 이후 **Head 세션만 수정**합니다.
-> **절대 원칙 (`DEC-18`):** Head 세션과 Body 세션은 **100% 엄격 분리**합니다. 동일 AI가 Head와 Body를 함께 맡는 경우 반드시 **별도 세션(대화창 2개)**으로 분리 운영합니다.
+> **절대 원칙 (세션 분리 원칙):** Head 세션과 Body 세션은 **100% 엄격 분리**합니다. 동일 AI가 Head와 Body를 함께 맡는 경우 반드시 **별도 세션(대화창 2개)**으로 분리 운영합니다.
 
 - **적용 키트 버전:** `v3.0`
 - **최종 업데이트:** YYYY-MM-DD
@@ -13,9 +13,9 @@
 
 | AI | 현재 구독 요금제 | 참조 어댑터 | 비고 (한도 유의사항) |
 | :--- | :--- | :--- | :--- |
-| **Gemini (Antigravity)** | `Gemini Pro` | `kit/adapters/gemini.md` | |
-| **Claude Code** | `Claude Max` | `kit/adapters/claude.md` | |
-| **Codex (GPT)** | `ChatGPT Plus` | `kit/adapters/codex.md` | *(Plus 한도 절약: `Sol` 기본, `Astra` 선별)* |
+| **Gemini (Antigravity)** | `Gemini Pro` | `kit/adapters/adapter-gemini.md` | |
+| **Claude Code** | `Claude Max` | `kit/adapters/adapter-claude.md` | *(2세션 동시 운용 시 계정 한도 공유)* |
+| **Codex (GPT)** | `ChatGPT Plus` | `kit/adapters/adapter-codex.md` | *(Plus 한도 절약: `Sol` 기본, `Astra` 선별)* |
 
 ---
 
@@ -23,7 +23,7 @@
 
 | 역할 슬롯 | 배정 AI | 세션 구분 | 세부 담당 영역 및 활용 핵심 무기 | 작업/보고 폴더 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Head (PM · 기획 · 검수)** | `<AI명>` | **세션 1 (Head 전용)** | 거시 기획(25%↑ 모호성 세부 컨펌), 지시서 발행, 6대 항목 전수 검수 | `_ai_hub/00_plan/` 단독 관리 |
+| **Head (PM · 기획 · 검수)** | `<AI명>` | **세션 1 (Head 전용)** | 거시 기획(고감도 세부 컨펌), 지시서 발행, 6대 항목 전수 검수 | `_ai_hub/00_plan/` 단독 관리 |
 | **Body 1** | `<AI명>` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
 | **Body 2** | `<AI명>` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
 | **Body 3** *(선택)* | `<AI명>` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |

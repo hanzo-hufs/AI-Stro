@@ -16,9 +16,9 @@
 | 구분 | 핵심 무기 / 강점 | Head일 때 활용 | Body일 때 활용 |
 | :--- | :--- | :--- | :--- |
 | **고속 국소 구현 · 알고리즘** | 저지연 정밀 코드 생성, 알고리즘·수리 최적화, 위협 모델링·스트레스 테스트 | 아키텍처 스트레스 테스트·병목/보안 위협 시뮬레이션 기반 기획·검수 | 입출력·수용 기준이 명확한 독립 모듈 고속 병렬 구현, 스크립트·자동화 |
-| **Playwright MCP (v0.0.86 실증)** | 헤드리스 브라우저 도구 25개 (`~/.codex/config.toml` 전역 등록) | *(직접 실행 금지 — Codex Body 세션에 E2E 검증 지시)* | E2E 사용자 흐름, 폼/UI 회귀 테스트, 콘솔 오류 자동 검증 전담 |
-| **superpowers (v7.0.1 실증)** | `superpowers@openai-curated-remote` 스킬 15개 (`TDD`, `systematic-debugging`, `verification-before-completion` 등) | 구조화 검증 기준 설계 | 체계적 디버깅·실패 재현 TDD·완료 전 실측 검증 *(임의 git worktree 금지)* |
-| **ECC 2.2.3 & 무마찰 고속 실행** | `~/.codex/plugins/cache/ecc/ecc/2.2.3` (스킬 365개, `chrome-devtools` MCP) | 패턴·체크리스트 참조 | Claude의 PreToolUse 훅 오탐 방해 없이 고속·고신뢰 반복 실행 및 정밀 증빙(해시/diff/종료코드) |
+| **Playwright MCP (v0.0.86 실증)** | 헤드리스 브라우저 도구 25개 (`~/.codex/config.toml` 전역 등록) | *(100% 세션 분리 원칙상 직접 실행 금지 → Codex Body 세션에 E2E 검증 지시)* | E2E 사용자 흐름, 폼/UI 회귀 테스트, 콘솔 오류 자동 검증 전담 |
+| **superpowers (v7.0.1 실증)** | `superpowers@openai-curated-remote` 스킬 15개 (`TDD`, `systematic-debugging`, `verification-before-completion` 등) | 구조화 검증 기준 설계 | 체계적 디버깅·실패 재현 TDD·완료 전 실측 검증 *(※ `superpowers`의 임의 저장·커밋·워크트리 단계 금지 — 역할 파일 최우선)* |
+| **ECC & 무마찰 고속 실행** | `~/.codex/plugins/cache/ecc/` 스킬 + `chrome-devtools` MCP | 패턴·체크리스트 참조 | PreToolUse 훅 오탐 방해 없는 고속 반복 실행 및 정밀 증빙(종료코드·해시·diff) |
 | **특수 MCP / 플러그인** | `node_repl`, `github`, `headroom`, `fusion360`, `tinkercad-circuits`, `cli-anything` | GitHub 이슈·PR 기반 조율 | 지속형 Node.js 실험, GitHub 협업, CAD/회로/CLI 하네스 |
 
 ---
@@ -47,9 +47,10 @@
 
 ## 5. Codex 특화 운영 규칙 및 주의사항
 
-1. **수동 주입 드리프트 방지:** Codex는 `GPT.md`를 자동 로드하지 않으므로, 매 트리거 수신 또는 문맥 축약·새 채팅 재개 시 프로젝트 루트, `kit/roles/ROLE_<HEAD|BODY>.md`, `kit/adapters/codex.md`, 대상 지시서를 반드시 다시 확인한다.
+1. **수동 주입 드리프트 방지:** Codex는 `GPT.md`를 자동 로드하지 않으므로, 매 트리거 수신 또는 문맥 축약·새 채팅 재개 시 프로젝트 루트, `kit/roles/ROLE_<HEAD|BODY>.md`, `kit/adapters/adapter-codex.md`, 대상 지시서를 반드시 다시 확인한다.
 2. **Windows / PowerShell / 샌드박스 규칙:**
    - 명령 실행 시 작업 디렉터리를 명시하고 PowerShell 경로 조작에는 `-LiteralPath`를 사용한다.
    - 샌드박스·네트워크·`CODEX_HOME` 접근 오류로 막히면 임의로 우회하지 말고 정확한 오류·대상 경로·필요 권한/수동 명령을 보고서 §5·§6에 기록한다.
 3. **프로젝트 쓰기 vs 사용자 전역 설치 경계:** 프로젝트 워크스페이스에 `package.json`/`node_modules`를 임의 생성하지 않으며, `~/.codex/` 등 전역 설정 쓰기는 지시서 §2 `사용자 전역 설정 허용 경로`에 명시된 경우에만 수행한다.
-4. **브라우저 포트 분리:** Claude(`chrome-devtools`)와 동시에 UI를 검증할 때는 지시서에 지정된 별도 포트·격리 프로필(`--isolated`)만 사용한다.
+4. **행위 기준 타 AI 직접 위임 금지:** 다른 AI 모델이나 외부 AI CLI를 직접 호출·위임하지 않으며, 상대 AI가 유리한 작업은 보고서 §6 이관 제안으로 Head에 피드백한다.
+5. **브라우저 포트 분리:** Claude(`chrome-devtools`)와 동시에 UI를 검증할 때는 지시서에 지정된 별도 포트·격리 프로필(`--isolated`)만 사용한다.

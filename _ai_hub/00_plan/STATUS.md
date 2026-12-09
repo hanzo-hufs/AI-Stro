@@ -4,7 +4,7 @@
 
 - **프로젝트명:** AI_Connect_TEST (v3.0 능동적 동적 역할 체제 개발 — `v3` 브랜치)
 - **최종 업데이트:** 2026-12-10
-- **현재 단계:** **Phase 3 (v3.0 아키텍처 감사)** — `TASK-005`(Claude Code + ECC 감사) 발행 완료, 실행 대기
+- **현재 단계:** **Phase 3 (v3.0 보완 반영 + Codex 교차 검증)** — `TASK-005` 지적 사항 전면 반영 완료, `TASK-006`(Codex 실측 검증·교차 감사) 발행 완료
 
 ---
 
@@ -16,7 +16,8 @@
 | `TASK-002` | `codex` | 누락 검증 체계 및 Codex 병렬 실행 안정성 검토 | `검수완료` | `_ai_hub/codex/tasks/TASK-002.md` | `_ai_hub/codex/reports/TASK-002_report.md` | v1→v2 1차 테스트 통과 |
 | `TASK-003` | `claude` | v2 셋업 키트·의사결정 로그 검토 및 Claude Code 설치 플러그인 인벤토리 보고 | `검수완료` | `_ai_hub/claude/tasks/TASK-003.md` | `_ai_hub/claude/reports/TASK-003_report.md` | v2→v2.1 2차 테스트 통과 |
 | `TASK-004` | `codex` | v2 셋업 키트·의사결정 로그 검토 및 Codex 플러그인(`superpowers`·`Playwright`) 자가 설치·인벤토리 보고 | `검수완료` | `_ai_hub/codex/tasks/TASK-004.md` | `_ai_hub/codex/reports/TASK-004_report.md` | v2→v2.1 2차 테스트 통과 |
-| `TASK-005` | `claude` | v3.0 동적 역할 아키텍처 및 ECC 정합성 심층 감사 | `발행됨` | `_ai_hub/claude/tasks/TASK-005.md` | `_ai_hub/claude/reports/TASK-005_report.md` | `v3` 브랜치, `Opus + high`, `ECC: LIGHT` |
+| `TASK-005` | `claude` | v3.0 동적 역할 아키텍처 및 ECC 정합성 심층 감사 | `검수완료` | `_ai_hub/claude/tasks/TASK-005.md` | `_ai_hub/claude/reports/TASK-005_report.md` | `Fable 5.2` 실행, 전면 보완 완료 |
+| `TASK-006` | `codex` | v3.0 GitHub 다운로드 스크립트 실측 검증 및 Codex 관점 교차 감사 | `발행됨` | `_ai_hub/codex/tasks/TASK-006.md` | `_ai_hub/codex/reports/TASK-006_report.md` | `TASK-005` §6 이관(`DEC-12`), `GPT-6.2 Sol + high` 권장 |
 
 ---
 

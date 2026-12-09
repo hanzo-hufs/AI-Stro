@@ -1,0 +1,3 @@
+# GitHub release archive에서 개발 저장소 전용 테스트 기록 제외 (E-6)
+_ai_hub/ export-ignore
+README_SETUP.md export-ignore
