@@ -4,10 +4,13 @@
 
 ---
 
-## 1. 식별자 및 경로
+## 1. 식별자 · 세션 이름 설정 · 경로
 
-- **AI 식별자:** `gemini`
+- **AI 식별자 / 표기명:** `gemini` / `Gemini`
 - **전용 Body 작업/보고 폴더:** `_ai_hub/gemini/tasks/`, `_ai_hub/gemini/reports/`
+- **세션 이름 자동 설정 (`[ <project_name> : Gemini / <Role> ]`):**
+  - Antigravity는 내장 `conversations` 스킬(`UpdateConversation` API)로 현재 대화 제목을 직접 변경할 수 있다.
+  - 세션 초기화 시 `ANTIGRAVITY_CONVERSATION_ID`와 `ANTIGRAVITY_LS_ADDRESS`가 존재하면 `POST http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/UpdateConversation`으로 현재 대화 제목(`annotations.title`)을 **`[ <project_name> : Gemini / <Role> ]`**(예: `[ PNP_FINANCE : Gemini / Body ]`)로 자동 변경한다. *(API 호출 실패 시 채팅에 권장 제목을 안내하고 계속 진행)*
 
 ---
 

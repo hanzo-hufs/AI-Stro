@@ -23,12 +23,14 @@
 
 ## 2. 확정 Head / Body 역할 배정표
 
-| 역할 슬롯 | 배정 AI | 세션 구분 | 세부 담당 영역 및 활용 핵심 무기 | 작업/보고 폴더 |
-| :--- | :--- | :--- | :--- | :--- |
-| **Head (PM · 기획 · 검수)** | `<AI명>` | **세션 1 (Head 전용)** | 거시 기획(고감도 세부 컨펌), 지시서 발행, 6대 항목 전수 검수 | `_ai_hub/00_plan/` 단독 관리 |
-| **Body 1** | `<AI명>` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
-| **Body 2** | `<AI명>` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
-| **Body 3** *(선택)* | `<AI명>` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
+> **표준 세션 이름 형식:** `[ <project_name> : <AI_name> / <Role> ]` (예: `[ PNP_FINANCE : Gemini / Body ]`)
+
+| 역할 슬롯 | 배정 AI | 표준 세션 이름 | 세션 구분 | 세부 담당 영역 및 활용 핵심 무기 | 작업/보고 폴더 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Head (PM · 기획 · 검수)** | `<AI명>` | `[ <project_name> : <AI_name> / Head ]` | **세션 1 (Head 전용)** | 거시 기획(고감도 세부 컨펌), 지시서 발행, 6대 항목 전수 검수 | `_ai_hub/00_plan/` 단독 관리 |
+| **Body 1** | `<AI명>` | `[ <project_name> : <AI_name> / Body ]` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
+| **Body 2** | `<AI명>` | `[ <project_name> : <AI_name> / Body ]` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
+| **Body 3** *(선택)* | `<AI명>` | `[ <project_name> : <AI_name> / Body ]` | **별도 세션 (Body 전용)** | `<세부 역할 및 활용 도구>` | `_ai_hub/<ai>/tasks/`, `reports/` |
 
 ---
 

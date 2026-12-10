@@ -4,10 +4,13 @@
 
 ---
 
-## 1. 식별자 및 경로
+## 1. 식별자 · 세션 이름 설정 · 경로
 
-- **AI 식별자:** `claude`
+- **AI 식별자 / 표기명:** `claude` / `Claude`
 - **전용 Body 작업/보고 폴더:** `_ai_hub/claude/tasks/`, `_ai_hub/claude/reports/`
+- **세션 이름 설정 (`[ <project_name> : Claude / <Role> ]`):**
+  - Claude Code 세션 초기화 시 응답 맨 위에 사용자가 바로 복붙·실행할 수 있는 이름 변경 명령을 출력하고, 이후 모든 응답 첫 줄에 **`[ <project_name> : Claude / <Role> ]`** 배지를 붙인다.
+  - 안내 형식: ``세션 이름 설정: `/rename [ <project_name> : Claude / <Role> ]` `` *(예: `/rename [ PNP_FINANCE : Claude / Head ]`)*
 
 ---
 

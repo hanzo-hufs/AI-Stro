@@ -4,10 +4,13 @@
 
 ---
 
-## 1. 식별자 및 경로
+## 1. 식별자 · 세션 이름 설정 · 경로
 
-- **AI 식별자:** `codex`
+- **AI 식별자 / 표기명:** `codex` / `Codex`
 - **전용 Body 작업/보고 폴더:** `_ai_hub/codex/tasks/`, `_ai_hub/codex/reports/`
+- **세션 이름 설정 (`[ <project_name> : Codex / <Role> ]`):**
+  - Codex 앱/CLI가 현재 세션 제목 변경 도구를 제공하면 즉시 **`[ <project_name> : Codex / <Role> ]`**로 변경하고, 제공하지 않으면 초기화 응답 맨 위에 아래 설정 안내를 출력하며 이후 모든 응답 첫 줄에 해당 배지를 붙인다.
+  - 안내 형식: `세션 이름 설정: [ <project_name> : Codex / <Role> ]` *(예: `[ PNP_FINANCE : Codex / Body ]`)*
 
 ---
 

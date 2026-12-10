@@ -27,9 +27,9 @@
 flowchart TD
     A["1. 새 프로젝트 폴더 생성<br/>아무 AI 앱에 START.md 1개 업로드"] --> B["2. 부트스트랩 (START.md)<br/>• 버전 결정 → GitHub v3.* 최신 kit/ 다운로드<br/>• 6대 영역 80%↑ 집중 인터뷰 (규모 3등급)<br/>• 요금제·플러그인 점검 & 동적 Head/Body 배정"]
     B --> C["3. 인수인계 파일 자동 생성<br/>PROJECT_CHARTER.md + ROSTER.md + STATUS.md<br/>+ DECISION_LOG.md + 내비게이션 카드 출력"]
-    C --> D["4. Head 세션 시작 ([Head])<br/>선정된 Head AI에 ROLE_HEAD.md 주입<br/>(결정 유형 기반 고감도 세부 컨펌)"]
+    C --> D["4. Head 세션 시작 ([ project_name : AI / Head ])<br/>선정된 Head AI에 ROLE_HEAD.md 주입<br/>(결정 유형 기반 고감도 세부 컨펌)"]
     D --> E["5. 병렬 지시서 발행<br/>_ai_hub/{gemini,claude,codex}/tasks/TASK-XXX.md<br/>(권장 모델·추론 수준·경로 격리 명시)"]
-    E --> F["6. Body 세션 병렬 실행 ([Body·AI], 100% 분리)<br/>모델 확인 게이트 → IN-PROGRESS 점유 → 단계 실행 → 보고서"]
+    E --> F["6. Body 세션 병렬 실행 ([ project_name : AI / Body ], 100% 분리)<br/>모델 확인 게이트 → IN-PROGRESS 점유 → 단계 실행 → 보고서"]
     F --> G["7. Head 전수 검수 ('보고 확인해')<br/>6대 항목·모델 대조 → STATUS.md 갱신 → 작업 단위 커밋"]
     G --> D
 ```
