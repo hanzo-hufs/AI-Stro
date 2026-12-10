@@ -19,6 +19,7 @@
 | `TASK-005` | `claude` | v3.0 동적 역할 아키텍처 및 ECC 정합성 심층 감사 | `검수완료` | `_ai_hub/claude/tasks/TASK-005.md` | `_ai_hub/claude/reports/TASK-005_report.md` | `Fable 5.2` 실행, 전면 보완 완료 |
 | `TASK-006` | `codex` | v3.0 GitHub 다운로드 스크립트 실측 검증 및 Codex 관점 교차 감사 | `검수완료` | `_ai_hub/codex/tasks/TASK-006.md` | `_ai_hub/codex/reports/TASK-006_report.md` | `GPT-6.2 Sol + high` 실행, 보완 완료 |
 | `TASK-007` | `claude` | v4.0 설계용 회사 조직도·하위 에이전트 팬아웃·병목 해소 자료조사 | `발행됨` | `_ai_hub/claude/tasks/TASK-007.md` | `_ai_hub/claude/reports/TASK-007_report.md` | `v4` 브랜치, `Opus + high`, `ECC: LIGHT` |
+| `TASK-008` | `claude` | v4.0 병목 전략(A/B/C) 비교 · 대기 큐 무효화(토큰 낭비 방지) 프로토콜 · 하위 에이전트 분배 보고 양식 검토 | `발행됨` | `_ai_hub/claude/tasks/TASK-008.md` | `_ai_hub/claude/reports/TASK-008_report.md` | `v4` 브랜치, `Opus + high`, `ECC: LIGHT` |
 
 ---
 
