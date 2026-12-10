@@ -1,3 +1,6 @@
 # GitHub release archive에서 개발 저장소 전용 테스트 기록 제외 (E-6)
 _ai_hub/ export-ignore
 README_SETUP.md export-ignore
+
+# 계약 파일 SHA-256 해시의 Windows/POSIX 줄바꿈(CRLF/LF) 거짓 불일치 방지 (v4.0)
+contracts/** text eol=lf

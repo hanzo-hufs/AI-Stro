@@ -1,4 +1,4 @@
-# Adapter: Codex (GPT) — 도구 · 강점 · 모델 가이드 (v3.0)
+# Adapter: Codex (GPT) — 도구 · 강점 · 모델 · 서브에이전트 가이드 (v4.0)
 
 > 이 파일은 **Codex (GPT)**가 `Head` 또는 `Body`로 배정되었을 때 참조하는 AI 전용 어댑터입니다. 공통 역할 규칙은 `kit/roles/ROLE_HEAD.md` 또는 `kit/roles/ROLE_BODY.md`를 따릅니다.
 
@@ -8,8 +8,8 @@
 
 - **AI 식별자 / 표기명:** `codex` / `Codex`
 - **전용 Body 작업/보고 폴더:** `_ai_hub/codex/tasks/`, `_ai_hub/codex/reports/`
-- **세션 이름 설정 (`[ <project_name> : Codex / <Role> ]`):**
-  - Codex 앱/CLI가 현재 세션 제목 변경 도구를 제공하면 즉시 **`[ <project_name> : Codex / <Role> ]`**로 변경하고, 제공하지 않으면 초기화 응답 맨 위에 아래 설정 안내를 출력하며 이후 모든 응답 첫 줄에 해당 배지를 붙인다.
+- **세션 이름 설정 (`[ <project_name> : Codex / <Role> ]` — `DEC-21` · `DEC-24` ⑤):**
+  - Codex 앱/CLI가 현재 세션 제목 변경 도구를 제공하면 즉시 **`[ <project_name> : Codex / <Role> ]`**로 변경하고, 제공하지 않으면 초기화 응답 맨 위에 아래 설정 안내를 출력하며 이후 모든 응답 첫 줄에 해당 배지를 붙인다(부서는 `ROSTER.md`에만 기록).
   - 안내 형식: `세션 이름 설정: [ <project_name> : Codex / <Role> ]` *(예: `[ PNP_FINANCE : Codex / Body ]`)*
 
 ---
@@ -30,12 +30,14 @@
 
 초기화 시 `~/.codex/`, `codex plugin list`, `codex mcp list`를 읽기 전용으로 확인해 아래 권장 도구 설치 여부를 점검한다 *(※ 명령 실행 실패·권한 오류와 실제 미설치를 구분해 기록한다)*:
 - **`superpowers`:** 미설치 시 `codex plugin add superpowers@openai-curated-remote` (또는 `/plugins`에서 설치) 권고
-- **`playwright` MCP:** 미설치 시 등록 권고 — Windows: `codex mcp add playwright -- npx.cmd --yes @playwright/mcp@0.0.86 --headless --isolated` / macOS·Linux: `codex mcp add playwright -- npx --yes @playwright/mcp@0.0.86 --headless --isolated` *(최신 버전 사용 시 검증 후 버전을 `ROSTER.md`에 기록)*
-- **미설치 폴백:** 미설치 상태에서도 일반 구현·테스트·문서 작업은 정상 수행하며 실제 설치·호출 가능 상태를 `ROSTER.md`에 반영한다.
+- **`playwright` MCP:** 미설치 시 등록 권고 — Windows: `codex mcp add playwright -- npx.cmd --yes @playwright/mcp@0.0.86 --headless --isolated` / macOS·Linux: `codex mcp add playwright -- npx --yes @playwright/mcp@0.0.86 --headless --isolated` *(최신 버전 사용 시 검증 후 버전을 `ROSTER.md` §7에 기록)*
+- **미설치 폴백:** 미설치 상태에서도 일반 구현·테스트·문서 작업은 정상 수행하며 실제 설치·호출 가능 상태를 `ROSTER.md` §7에 반영한다.
 
 ---
 
 ## 4. 구독 요금제별 모델·추론 가이드 (기본: `ChatGPT Plus` — 전환: `/model`)
+
+> **포지셔닝 참조:** 3단계 모델 포지셔닝(소통·중간·실행) 판정 결과는 **`_ai_hub/00_plan/ROSTER.md` §2**를 따른다.
 
 | 작업 난이도 | **`ChatGPT Plus` (기본 · 한도 절약 중요)** | **`ChatGPT Pro` (한도 여유)** |
 | :--- | :--- | :--- |
@@ -44,17 +46,29 @@
 | **고난도** *(복합 로직·심층 디버깅·스트레스 테스트 Head)* | `GPT-6.2 Sol + high` 또는 **`Astra + low/medium`** *(Plus 한도 대비 고효율)* | `GPT-6.2 Astra + high` |
 | **초고난도** *(핵심 모듈·복잡한 멀티파일 난제 한정)* | `GPT-6.2 Astra + high` *(예외적 초난제에만 `Astra + extra high`)* | `GPT-6.2 Astra + extra high` |
 
-> **토큰 예산 비중 & Plus 한도 주의:** `ChatGPT Plus`는 토큰 총량이 상대적으로 보수적이므로(`소`, 권장 비중 약 15~25%) 보일러플레이트·반복 작업은 한도가 큰 AI(`Claude Max` 등)에 넘기고, `Playwright` E2E·정밀 증빙·핵심 국소 구현 등 Codex 고유 강점 작업에 집중 배분한다. 또한 `Plus`에서 2세션 동시 운용 시 한도가 빠르게 소모되므로 `Sol + medium/high`를 주력으로 두고 `Astra`는 꼭 필요한 고난도 지시서에만 배정한다.
+> **토큰 예산 비중 & Plus 한도 주의 (`DEC-20`):** `ChatGPT Plus`는 토큰 총량이 상대적으로 보수적이므로(`소`, 권장 비중 약 15~25%) 보일러플레이트·반복 작업은 한도가 큰 AI(`Claude Max` 등)에 넘기고, `Playwright` E2E·정밀 증빙·핵심 국소 구현 등 Codex 고유 강점 작업에 집중 배분한다. 또한 `Plus`에서 2세션 동시 운용 시 한도가 빠르게 소모되므로 `Sol + medium/high`를 주력으로 두고 `Astra`는 꼭 필요한 고난도 지시서에만 배정한다.
 
 ---
 
 ## 5. Codex 특화 운영 규칙 및 주의사항
 
-1. **수동 주입 드리프트 방지:** Codex는 `GPT.md`를 자동 로드하지 않으므로, 매 트리거 수신 또는 문맥 축약·새 채팅 재개 시 프로젝트 루트, `kit/roles/ROLE_<HEAD|BODY>.md`, `kit/adapters/adapter-codex.md`, 대상 지시서를 반드시 다시 확인한다.
+1. **수동 주입 드리프트 방지:** Codex는 `GPT.md`를 자동 로드하지 않으므로, 매 트리거 수신 또는 문맥 축약·새 채팅 재개 시 프로젝트 루트, `kit/roles/ROLE_<HEAD|BODY>.md`, `kit/adapters/adapter-codex.md`, `STATUS.md`, `CONTRACTS.md`, 대상 지시서를 반드시 다시 확인한다.
 2. **Windows / PowerShell / 샌드박스 및 MCP 미노출 폴백 규칙:**
    - 명령 실행 시 작업 디렉터리를 명시하고 PowerShell 경로 조작에는 `-LiteralPath`를 사용한다.
    - 샌드박스·네트워크·`CODEX_HOME` 접근 오류로 막히면 임의로 우회하지 말고 정확한 오류·대상 경로·필요 권한/수동 명령을 보고서 §5·§6에 기록한다.
    - 전역 `config.toml`에 등록된 `Playwright` MCP가 새 Codex 앱 세션 도구 목록에 미노출되면, 우회 설치하지 말고 앱 재시작/MCP 활성화 확인 또는 대체 검증 경로(`chrome-devtools` MCP·CLI 등)를 §5·§6에 기록해 Head 판단을 받는다.
 3. **프로젝트 쓰기 vs 사용자 전역 설치 경계:** 프로젝트 워크스페이스에 `package.json`/`node_modules`를 임의 생성하지 않으며, `~/.codex/` 등 전역 설정 쓰기는 지시서 §2 `사용자 전역 설정 허용 경로`에 명시된 경우에만 수행한다.
-4. **행위 기준 타 AI 직접 위임 금지:** 다른 AI 모델이나 외부 AI CLI를 직접 호출·위임하지 않으며, 상대 AI가 유리한 작업은 보고서 §6 이관 제안으로 Head에 피드백한다.
+4. **행위 기준 타 AI 직접 위임 금지 (`DEC-12`):** 다른 AI 모델이나 외부 AI CLI를 직접 호출·위임하지 않으며, 상대 AI가 유리한 작업은 보고서 §6 이관 제안으로 Head에 피드백한다.
 5. **브라우저 포트 분리:** Claude(`chrome-devtools`)와 동시에 UI를 검증할 때는 지시서에 지정된 별도 포트·격리 프로필(`--isolated`)만 사용한다.
+
+---
+
+## 6. 네이티브 서브에이전트 팬아웃 규격 (`DEC-23` ② · `DEC-24` ④)
+
+> *(※ 현재 항목은 `TASK-010` Codex 실측 검증 완료 시 정확한 내장 서브에이전트 도구명·파라미터로 업데이트됩니다.)*
+
+- **공통 권한 및 안전 규칙:**
+  - **Head 세션:** 읽기 전용 탐색·검토 서브에이전트만 허용(하위 모델 허용), 쓰기 금지.
+  - **Body 세션:** 지시서에 `하위 에이전트 팬아웃 허용`이 명시되고 쓰기 경로가 겹치지 않는 하위 작업이 2건 이상일 때만 동시 최대 3개·1단계 깊이로 분배한다. **쓰기 서브에이전트는 반드시 부모 모델을 상속**한다(읽기 전용만 하위 모델 허용).
+  - **금지:** 타 AI CLI/모델 호출(`DEC-12`), Git 워크트리/브랜치 격리 생성, `_ai_hub/` 쓰기.
+  - **실측 전 폴백:** 현재 Codex 앱 세션에서 네이티브 서브에이전트 도구가 노출되지 않거나 `Plus` 한도가 빠듯한 경우 단일 세션 순차 처리로 안전하게 수행하고 보고서 §4-0에 `해당 없음 — 단일 세션 순차 처리`를 기재한다.
