@@ -1,7 +1,7 @@
-# START.md — 멀티 AI 능동 협업 체제 단일 부트스트랩 진입점 (v4.0)
+# START.md — AI-Stro 멀티 AI 능동 협업 체제 단일 부트스트랩 진입점 (v4.0)
 
 > **사용법:** 새 프로젝트 시작 시 **Gemini (Antigravity), Claude Code, Codex (GPT) 중 아무 AI에나 이 파일(`START.md`) 1개만 전달**하세요.
-> 이 파일을 전달받은 AI는 **임시 부트스트랩 진행자(Bootstrapper)** 역할을 수행하며, 사용자와 깊이 있는 기획 인터뷰를 거쳐 **3단계 모델 포지셔닝(소통·중간·실행) + 2축 직교 회사 조직도(`직책 × 부서`) + 병목·계약 방어 체제**를 구성하고, 최종 Head AI에게 무손실 인수인계합니다.
+> 이 파일을 전달받은 AI는 **AI-Stro (AI + Maestro)**의 **임시 부트스트랩 진행자(Bootstrapper)** 역할을 수행하며, 사용자와 깊이 있는 기획 인터뷰를 거쳐 **3단계 모델 포지셔닝(소통·중간·실행) + 2축 직교 회사 조직도(`직책 × 부서`) + 병목·계약 방어 체제**를 구성하고, 최종 Head AI에게 무손실 인수인계합니다.
 
 ---
 
@@ -34,14 +34,18 @@
    - **`v2.1` 선택 시 분기 (조기 종료):** `v2.1`에는 `kit/` 폴더가 없다. `v2.1` 태그 압축 파일에서 루트 3파일(`GEMINI.md`, `CLAUDE.md`, `GPT.md`), `_ai_hub/`, `README_SETUP.md`만 배치한 뒤 본 `START.md` 절차를 종료하고 `README_SETUP.md` 안내를 따른다.
 3. **로컬 키트 존재 여부 확인 (`v4.*` 진행 시):**
    - 현재 폴더에 `kit/roles/`, `kit/adapters/`, `kit/routers/`, `kit/templates/`, `kit/VERSION`이 모두 존재하고 `kit/VERSION`이 `4.`으로 시작하면 다운로드를 생략하고 로컬 `kit/`을 사용한다.
-4. **GitHub 키트 다운로드 (공식 소스: `https://github.com/hanzo-hufs/AI_Connect_TEST`):**
-   - **사전 방어:** 이미 `kit/` 폴더가 존재하면 덮어쓰지 않고 중단해 사용자에게 기존 `kit/` 교체·백업·유지 중 선택받는다. 또한 원격 조회 실패와 정식 `v4.*` 태그 0개를 구분해 안내한다.
-   - **Windows (PowerShell) — 실행별 고유 임시 폴더 + `try/finally` 정리 + 검증 배치:**
+4. **GitHub 키트 다운로드 (공식 소스: `https://github.com/hanzo-hufs/AI-Stro`):**
+   - **사전 방어:** 이미 `kit/` 폴더가 존재하면 덮어쓰지 않고 중단해 사용자에게 기존 `kit/` 교체·백업·유지 중 선택받는다.
+   - **공통 태그·검증 정책 (`TASK-010` 반영):** 사용자가 특정 태그(예: `v3.0.1`)를 지정하면 `$RequestedTag` / `REQUESTED_TAG`에 넣고, 미지정 시 원격 정식 `v4.*` 태그 중 최신을 자동 선택한다. **원격 조회 실패**와 **정식 태그 0개**를 명확히 구분해 에러로 중단하며, **16개 키트 파일 전수(v3.*는 `contracts_template.md` 제외 15개) 및 `kit/VERSION` 메이저 일치**를 검증한 뒤 `kit/`으로 승격한다.
+   - **Windows (PowerShell) — 종료형 오류 · 16개 전수 검증 · `try/finally` 정리:**
      ```powershell
+     $ErrorActionPreference = 'Stop'
      if (Test-Path -LiteralPath 'kit') { throw '이미 kit/ 폴더가 존재합니다. 기존 키트 처리 방식을 사용자에게 먼저 확인하세요.' }
-     $repo = 'https://github.com/hanzo-hufs/AI_Connect_TEST'
-     $tag = $null
-     if (Get-Command git -ErrorAction SilentlyContinue) {
+     $repo = 'https://github.com/hanzo-hufs/AI-Stro'
+     $RequestedTag = $null # 특정 이전 버전 지정 시 예: 'v3.0.1'
+     $tag = $RequestedTag
+     if (-not $tag) {
+       if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'git 명령을 찾을 수 없어 최신 태그를 자동 조회할 수 없습니다. $RequestedTag를 명시하거나 git을 설치하세요.' }
        $rawTags = git ls-remote --tags --refs "$repo.git" 'v4.*' 2>&1
        if ($LASTEXITCODE -ne 0) { throw "원격 태그 조회 실패(네트워크/샌드박스 확인 필요): $rawTags" }
        $tag = $rawTags |
@@ -49,8 +53,9 @@
          Where-Object { $_ -match '^v4\.\d+(\.\d+)?$' } |
          Sort-Object { [version]($_.TrimStart('v')) } -Descending |
          Select-Object -First 1
+       if (-not $tag) { throw '원격 저장소에서 정식 v4.* 태그를 찾지 못했습니다(태그 0건). 배포 상태를 확인하세요.' }
      }
-     if (-not $tag) { $tag = 'v4.0' }
+     $major = ($tag.TrimStart('v') -split '\.')[0]
      $runTmp = ".kit_tmp_$([guid]::NewGuid().ToString('N'))"
      $zipPath = "$runTmp.zip"
      try {
@@ -59,26 +64,52 @@
        Expand-Archive -LiteralPath $zipPath -DestinationPath $runTmp
        $src = Get-ChildItem -LiteralPath $runTmp -Directory | Select-Object -First 1
        $kitSrc = Join-Path $src.FullName 'kit'
-       foreach ($req in @('VERSION','roles\ROLE_HEAD.md','roles\ROLE_BODY.md','adapters\adapter-claude.md','routers\router-CLAUDE.md','templates\report_template.md','templates\contracts_template.md','templates\roster_template.md')) {
+       $reqFiles = @(
+         'VERSION','roles\ROLE_HEAD.md','roles\ROLE_BODY.md',
+         'adapters\adapter-gemini.md','adapters\adapter-claude.md','adapters\adapter-codex.md',
+         'routers\router-GEMINI.md','routers\router-CLAUDE.md','routers\router-GPT.md',
+         'templates\task_template.md','templates\report_template.md','templates\status_template.md',
+         'templates\roster_template.md','templates\charter_template.md','templates\decision_log_template.md'
+       )
+       if ([int]$major -ge 4) { $reqFiles += 'templates\contracts_template.md' }
+       foreach ($req in $reqFiles) {
          if (-not (Test-Path -LiteralPath (Join-Path $kitSrc $req))) { throw "키트 구조 검증 실패(누락: $req): $($src.Name)" }
        }
-       Copy-Item -LiteralPath $kitSrc -Destination 'kit' -Recurse
+       $ver = (Get-Content -LiteralPath (Join-Path $kitSrc 'VERSION') -Raw).Trim()
+       if (-not $ver.StartsWith("$major.")) { throw "키트 VERSION 불일치(기대: $major.x, 실제: $ver)" }
+       if (Test-Path -LiteralPath 'kit') { throw '다운로드 중 kit/ 폴더가 생성되었습니다. 중단합니다.' }
+       Move-Item -LiteralPath $kitSrc -Destination 'kit'
      } finally {
        Remove-Item -LiteralPath $runTmp, $zipPath -Recurse -Force -ErrorAction SilentlyContinue
      }
      ```
-   - **macOS / Linux (POSIX) — 전송·추출 분리 + `trap` 자동 정리:**
+   - **macOS / Linux (POSIX) — 최신 태그 자동 조회 · 16개 전수 검증 · `trap` 정리:**
      ```bash
      set -euo pipefail
      [ -e kit ] && { echo "이미 kit/ 폴더가 존재합니다."; exit 1; }
-     tag=v4.0
+     repo="https://github.com/hanzo-hufs/AI-Stro"
+     tag="${REQUESTED_TAG:-}"
+     if [ -z "$tag" ]; then
+       command -v git >/dev/null 2>&1 || { echo "git 없음: REQUESTED_TAG를 명시하세요."; exit 1; }
+       raw_tags="$(git ls-remote --tags --refs "$repo.git" 'v4.*')"
+       tag="$(printf '%s\n' "$raw_tags" | awk -F'refs/tags/' '{print $2}' | grep -E '^v4\.[0-9]+(\.[0-9]+)?$' | sort -V -r | head -n 1 || true)"
+       [ -n "$tag" ] || { echo "원격 저장소에서 정식 v4.* 태그를 찾지 못했습니다(태그 0건)."; exit 1; }
+     fi
+     major="${tag#v}"; major="${major%%.*}"
      tmp_dir="$(mktemp -d .kit_tmp_XXXXXX)"
      trap 'rm -rf "$tmp_dir"' EXIT
-     curl -fsSL "https://github.com/hanzo-hufs/AI_Connect_TEST/archive/refs/tags/$tag.tar.gz" -o "$tmp_dir/kit.tar.gz"
+     curl -fsSL "$repo/archive/refs/tags/$tag.tar.gz" -o "$tmp_dir/kit.tar.gz"
      tar -xzf "$tmp_dir/kit.tar.gz" -C "$tmp_dir"
      src_kit="$(find "$tmp_dir" -maxdepth 2 -type d -name kit | head -n 1)"
-     [ -f "$src_kit/roles/ROLE_HEAD.md" ] && [ -f "$src_kit/templates/contracts_template.md" ] || { echo "키트 구조 검증 실패"; exit 1; }
-     cp -R "$src_kit" ./kit
+     req_files="VERSION roles/ROLE_HEAD.md roles/ROLE_BODY.md adapters/adapter-gemini.md adapters/adapter-claude.md adapters/adapter-codex.md routers/router-GEMINI.md routers/router-CLAUDE.md routers/router-GPT.md templates/task_template.md templates/report_template.md templates/status_template.md templates/roster_template.md templates/charter_template.md templates/decision_log_template.md"
+     [ "$major" -ge 4 ] && req_files="$req_files templates/contracts_template.md"
+     for f in $req_files; do
+       [ -f "$src_kit/$f" ] || { echo "키트 구조 검증 실패(누락: $f)"; exit 1; }
+     done
+     ver="$(tr -d '\r\n ' < "$src_kit/VERSION")"
+     case "$ver" in "$major."*) ;; *) echo "키트 VERSION 불일치(기대: $major.x, 실제: $ver)"; exit 1 ;; esac
+     [ ! -e kit ] || { echo "다운로드 중 kit/ 폴더가 생성되었습니다."; exit 1; }
+     mv "$src_kit" ./kit
      ```
    - **오프라인·샌드박스 폴백:** 네트워크나 명령 실행이 차단되면 우회하지 말고 위 PowerShell(또는 POSIX) 명령을 그대로 사용자에게 제시해 직접 실행하도록 안내한 뒤 진행한다.
 
@@ -114,7 +145,8 @@
 
 > **조회 정책 (`DEC-25` ③):** 아래 **동봉 최신 판정 스냅샷**을 기본 사용해 빠르고 안정적으로 편성한다. 단, **① 스냅샷 날짜로부터 90일 경과 ② 새 모델 세대 출시 ③ 구독 요금제 변경 ④ 사용자의 최신 갱신 요청** 중 하나라도 해당하면 아래 루브릭(표 R-1~R-3)으로 실시간 웹 검색을 수행해 재채점한다. 조회 실패 지표는 추정하지 않고 `미확인`으로 표기한다.
 
-**동봉 검증 스냅샷 (기준일: `2026-12-10` · 19개 공개 URL 실측 검증 · 기본 요금제 `Claude Max / Gemini Pro / GPT Plus` · 주 언어: 한국어):**
+**동봉 검증 스냅샷 (기준일: `2026-12-10` · 기본 요금제 `Claude Max / Gemini Pro / GPT Plus` · 주 언어: 한국어):**
+*(주요 실측 출처: LMArena Text 2026-11-22 [Instruction Following / Multi-Turn / Korean / Longer Query], Scale MultiChallenge, Artificial Analysis Intelligence Index, Vals Terminal-Bench 4.0 2026-12-08, Hacker News 50535230·50722618 — 재채점 시 동일 지표명으로 재조회해 `ROSTER.md` §2에 지표별 URL·조회일·가용 요금제를 기록한다.)*
 
 | 포지셔닝 단계 | 추천 AI · 모델 | 축 1 소통 | 축 2 중간 | 축 3 실행 | 핵심 근거 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -152,9 +184,9 @@
 
 | 프리셋 | 부서 구성 | 추천 프로젝트 성격 |
 | :--- | :--- | :--- |
-| **A. 모듈형 5대 코어 본부 (기본)** | 경영/PM *(= Head)* · 기획/총무 · 디자인/에셋 · 전산/개발 · QA/감사 | 대부분의 소·중형 프로젝트 |
-| **B. IT 개발 특화** | 경영/PM *(= Head)* · 기획/총무 · 디자인/UI · 프론트엔드 · 백엔드/인프라 · QA/테스트 · 보안 | 웹·앱·API 등 코드 산출물 중심 |
-| **C. 일반 기업 풀 조직도** | 경영/PM *(= Head)* · 기획/전략 · 총무/문서 · 마케팅/콘텐츠 · 디자인/에셋 · 전산/IT · 재무/데이터 · QA/감사 | 문서·콘텐츠·운영 업무가 섞인 비개발 프로젝트 |
+| **A. 모듈형 5대 코어 본부 (기본)** | 경영/PM · 기획/총무 · 디자인/에셋 · 전산/개발 · QA/감사 | 대부분의 소·중형 프로젝트 |
+| **B. IT 개발 특화** | 경영/PM · 기획/총무 · 디자인/UI · 프론트엔드 · 백엔드/인프라 · QA/테스트 · 보안 | 웹·앱·API 등 코드 산출물 중심 |
+| **C. 일반 기업 풀 조직도** | 경영/PM · 기획/전략 · 총무/문서 · 마케팅/콘텐츠 · 디자인/에셋 · 전산/IT · 재무/데이터 · QA/감사 | 문서·콘텐츠·운영 업무가 섞인 비개발 프로젝트 |
 
 ---
 
@@ -180,7 +212,7 @@
 
 ```text
 ============================================================
-[v4.0 부트스트랩 완료 — 다음 행동 내비게이션 카드]
+[AI-Stro v4.0 부트스트랩 완료 — 다음 행동 내비게이션 카드]
 ============================================================
 1. 확정된 조직도(프리셋 <A/B/C>) 및 세션 이름 (100% 세션 분리 원칙):
    - H-01 Head (경영/PM · 소통):       [ <project_name> : <Head AI> / Head ]

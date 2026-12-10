@@ -1,6 +1,8 @@
-# AI_Connect_TEST — 멀티 AI 3자 협업 초기 셋업 키트 (v4.0)
+# AI-Stro — 멀티 AI 3자 협업 지휘 프레임워크 (v4.0)
 
-**Gemini (Antigravity)** · **Claude Code** · **Codex (GPT)** 3개 AI가 하나의 프로젝트 폴더를 공유하며, **벤치마크·커뮤니티 기반 3단계 모델 포지셔닝(소통·중간·실행)**과 **회사 조직도 2축 직교 편성(`지휘 직책 × 소속 부서`)**, **부서장 하위 에이전트 팬아웃**, **비동기 개별 검수·계약 선행 무효화 방어**로 협업하는 표준 프레임워크입니다.
+> **AI-Stro** *(AI + Maestro)*: **Gemini (Antigravity)** · **Claude Code** · **Codex (GPT)** 3개 AI가 하나의 프로젝트 폴더를 공유하며, 지휘자(`Head`)와 오케스트라 부서(`Body` + 하위 에이전트)처럼 유기적으로 협업하는 표준 셋업 키트입니다. *(구 저장소명 `AI_Connect_TEST`에서 리브랜딩 — 기존 URL은 GitHub 자동 리다이렉트 지원)*
+
+**벤치마크·커뮤니티 기반 3단계 모델 포지셔닝(소통·중간·실행)**, **회사 조직도 2축 직교 편성(`지휘 직책 × 소속 부서`)**, **부서장 하위 에이전트 팬아웃**, **비동기 개별 검수·계약 선행 무효화 방어**를 내장합니다.
 
 ---
 
@@ -46,14 +48,14 @@ flowchart TD
 
 ## 4. 저장소 구조 (`v4.0` 개발 저장소 기준)
 
-> **개발 저장소 루트 안내:** 이 개발 저장소(`AI_Connect_TEST`) 루트의 `GEMINI.md` · `CLAUDE.md` · `GPT.md`는 본 저장소 자체의 유지보수(v2.1 운영)를 위해 유지되며, **새 프로젝트에 `START.md`로 배포할 때는 `kit/routers/router-*.md`가 새 프로젝트 루트의 `GEMINI.md` · `CLAUDE.md` · `GPT.md`로 배치**됩니다. 또한 `.gitattributes`의 `export-ignore` 설정으로 GitHub 릴리즈 압축 파일에는 이 저장소의 테스트 로그(`_ai_hub/`)가 포함되지 않습니다.
+> **개발 저장소 루트 안내:** 이 개발 저장소(`AI-Stro`) 루트의 `GEMINI.md` · `CLAUDE.md` · `GPT.md`는 본 저장소 자체의 유지보수(v2.1 운영)를 위해 유지되며, **새 프로젝트에 `START.md`로 배포할 때는 `kit/routers/router-*.md`가 새 프로젝트 루트의 `GEMINI.md` · `CLAUDE.md` · `GPT.md`로 배치**됩니다. 또한 `.gitattributes`의 `export-ignore` 설정으로 GitHub 릴리즈 압축 파일에는 이 저장소의 테스트 로그(`_ai_hub/`)가 포함되지 않습니다.
 
 ```text
-AI_Connect_TEST/
+AI-Stro/
 ├── README.md                          # 저장소 안내 및 버전 선택 지표 (v2.1 vs v3.0.1 vs v4.0)
 ├── START.md                           # 아무 AI에나 올리는 단일 부트스트랩 진입점 (v4.0)
 ├── .gitattributes                     # 릴리즈 압축 시 _ai_hub/, README_SETUP.md 제외 + contracts/** LF 고정
-├── kit/                               # 새 프로젝트로 GitHub에서 내려받는 순수 배포 키트 (커밋 대상)
+├── kit/                               # 새 프로젝트로 GitHub에서 내려받는 순수 배포 키트 (커밋 대상, 16개 파일)
 │   ├── VERSION                        # 키트 버전 표기 (4.0.0)
 │   ├── roles/                         # ROLE_HEAD.md, ROLE_BODY.md (AI 독립적 v4.0 역할 규칙)
 │   ├── adapters/                      # adapter-gemini.md, adapter-claude.md, adapter-codex.md (서브에이전트 규격 포함)
