@@ -4,7 +4,7 @@
 
 - **프로젝트명:** AI_Connect_TEST (`v4` 브랜치 — 조직도 기반 역할 배정 · 하위 에이전트 팬아웃 · 병목 해소 체제 설계)
 - **최종 업데이트:** 2026-12-10
-- **현재 단계:** **v4 Phase 1** — `TASK-007`(Claude Code + ECC 조직도·하위 에이전트·병목 해소 자료조사) 발행 완료 + 사용자↔Gemini v4.0 기획 구체화 진행 중
+- **현재 단계:** **v4 Phase 3** — `TASK-007`·`TASK-008` 전수 검수 완료 → v4.0 핵심 결정 6건 사용자 컨펌 대기
 
 ---
 
@@ -18,8 +18,9 @@
 | `TASK-004` | `codex` | v2 셋업 키트·의사결정 로그 검토 및 Codex 플러그인(`superpowers`·`Playwright`) 자가 설치·인벤토리 보고 | `검수완료` | `_ai_hub/codex/tasks/TASK-004.md` | `_ai_hub/codex/reports/TASK-004_report.md` | v2→v2.1 2차 테스트 통과 |
 | `TASK-005` | `claude` | v3.0 동적 역할 아키텍처 및 ECC 정합성 심층 감사 | `검수완료` | `_ai_hub/claude/tasks/TASK-005.md` | `_ai_hub/claude/reports/TASK-005_report.md` | `Fable 5.2` 실행, 전면 보완 완료 |
 | `TASK-006` | `codex` | v3.0 GitHub 다운로드 스크립트 실측 검증 및 Codex 관점 교차 감사 | `검수완료` | `_ai_hub/codex/tasks/TASK-006.md` | `_ai_hub/codex/reports/TASK-006_report.md` | `GPT-6.2 Sol + high` 실행, 보완 완료 |
-| `TASK-007` | `claude` | v4.0 설계용 회사 조직도·하위 에이전트 팬아웃·병목 해소 자료조사 | `발행됨` | `_ai_hub/claude/tasks/TASK-007.md` | `_ai_hub/claude/reports/TASK-007_report.md` | `v4` 브랜치, `Opus + high`, `ECC: LIGHT` |
-| `TASK-008` | `claude` | v4.0 병목 전략(A/B/C) 비교 · 대기 큐 무효화(토큰 낭비 방지) 프로토콜 · 하위 에이전트 분배 보고 양식 검토 | `발행됨` | `_ai_hub/claude/tasks/TASK-008.md` | `_ai_hub/claude/reports/TASK-008_report.md` | `v4` 브랜치, `Opus + high`, `ECC: LIGHT` |
+| `TASK-007` | `claude` | v4.0 설계용 회사 조직도·하위 에이전트 팬아웃·병목 해소 자료조사 | `검수완료` | `_ai_hub/claude/tasks/TASK-007.md` | `_ai_hub/claude/reports/TASK-007_report.md` | `Opus 5.5` 실행, REQ 4/4 통과 |
+| `TASK-008` | `claude` | v4.0 병목 전략(A/B/C) 비교 · 대기 큐 무효화(토큰 낭비 방지) 프로토콜 · 하위 에이전트 분배 보고 양식 검토 | `검수완료` | `_ai_hub/claude/tasks/TASK-008.md` | `_ai_hub/claude/reports/TASK-008_report.md` | `Opus 5.5` 실행, REQ 3/3 통과 |
+| `TASK-009` | `claude` | 벤치마크·커뮤니티 평가 기반 3단계 모델 포지셔닝(소통·중간·실행) 및 Head 선출·기획 하청 기준 구체화 | `발행됨` | `_ai_hub/claude/tasks/TASK-009.md` | `_ai_hub/claude/reports/TASK-009_report.md` | `v4` 브랜치, `Opus + high`, `ECC: LIGHT` + 웹 검색 |
 
 ---
 

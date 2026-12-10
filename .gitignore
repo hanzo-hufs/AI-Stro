@@ -12,5 +12,6 @@ desktop.ini
 *-DESKTOP-*.md
 *-LAPTOP-*.md
 
-# Logs
+# Logs & crash dumps
 *.log
+*.stackdump
