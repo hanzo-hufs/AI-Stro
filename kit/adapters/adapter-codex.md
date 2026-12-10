@@ -51,9 +51,10 @@
 ## 5. Codex 특화 운영 규칙 및 주의사항
 
 1. **수동 주입 드리프트 방지:** Codex는 `GPT.md`를 자동 로드하지 않으므로, 매 트리거 수신 또는 문맥 축약·새 채팅 재개 시 프로젝트 루트, `kit/roles/ROLE_<HEAD|BODY>.md`, `kit/adapters/adapter-codex.md`, 대상 지시서를 반드시 다시 확인한다.
-2. **Windows / PowerShell / 샌드박스 규칙:**
+2. **Windows / PowerShell / 샌드박스 및 MCP 미노출 폴백 규칙:**
    - 명령 실행 시 작업 디렉터리를 명시하고 PowerShell 경로 조작에는 `-LiteralPath`를 사용한다.
    - 샌드박스·네트워크·`CODEX_HOME` 접근 오류로 막히면 임의로 우회하지 말고 정확한 오류·대상 경로·필요 권한/수동 명령을 보고서 §5·§6에 기록한다.
+   - 전역 `config.toml`에 등록된 `Playwright` MCP가 새 Codex 앱 세션 도구 목록에 미노출되면, 우회 설치하지 말고 앱 재시작/MCP 활성화 확인 또는 대체 검증 경로(`chrome-devtools` MCP·CLI 등)를 §5·§6에 기록해 Head 판단을 받는다.
 3. **프로젝트 쓰기 vs 사용자 전역 설치 경계:** 프로젝트 워크스페이스에 `package.json`/`node_modules`를 임의 생성하지 않으며, `~/.codex/` 등 전역 설정 쓰기는 지시서 §2 `사용자 전역 설정 허용 경로`에 명시된 경우에만 수행한다.
 4. **행위 기준 타 AI 직접 위임 금지:** 다른 AI 모델이나 외부 AI CLI를 직접 호출·위임하지 않으며, 상대 AI가 유리한 작업은 보고서 §6 이관 제안으로 Head에 피드백한다.
 5. **브라우저 포트 분리:** Claude(`chrome-devtools`)와 동시에 UI를 검증할 때는 지시서에 지정된 별도 포트·격리 프로필(`--isolated`)만 사용한다.

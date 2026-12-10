@@ -37,6 +37,7 @@
 | `DEC-19` | **TASK-005 ECC 감사 반영 (충돌 회피·운영 정책·모델 3필드)** | ① Windows 자동 로드 충돌 회피용 파일명 개명(`adapter-*.md`, `router-*.md`) ② 개발 저장소 루트 3파일은 v2.1 운영용 유지(`README.md` 명시, 새 프로젝트만 `kit/routers/` 배포) ③ Claude ECC 훅 환경 변수는 기본값 유지 후 Phase 4 실측 계측으로 재검토 ④ 보고서 헤더에 **권장 모델 / 실제 수행 모델·추론 수준 / 일치 여부 3필드** 의무화 ⑤ 행위 기준 타 AI 직접 위임 금지 확대 및 작업 점유 표식(`IN-PROGRESS`)·`kit/templates/` 단일 정본화 | `TASK-005`(Claude Fable 5.2 + ECC 원문 대조 감사)의 실측 발견을 Phase 4 전에 선제 해결 |
 | `DEC-20` | **요금제 토큰 총량 비례 균등 소비 원칙 (Quota-Balanced Dispatch)** | 역할 편성(`START.md`, `ROSTER.md`) 및 지속 지시서 발행(`ROLE_HEAD.md`) 시 **각 AI 요금제에 부여된 상대 토큰 총량에 비례해 작업량 비중을 배분**(예: 기본 `Claude Max` 50~60% / `Gemini Pro` 25~30% / `GPT Plus` 15~25%, 요금제 변동 시 가변 조정) | 특정 AI만 조기에 토큰이 고갈되는 병목을 방지하고, 한도가 작은 AI는 고유 강점 작업에 집중시키며 한도가 큰 AI가 대용량·반복 작업을 흡수하도록 균형 유지 |
 | `DEC-21` | **표준 세션 이름 및 응답 배지 규칙** | 모든 세션 셋업 시 **`[ <project_name> : <AI_name> / <Role> ]`**(예: `[ PNP_FINANCE : Gemini / Body ]`) 형식으로 세션 이름 설정 및 매 응답 첫 줄 배지 통일. Gemini(Antigravity)는 `conversations` API(`UpdateConversation`)로 자동 변경, Claude(`/rename ...`)·Codex는 초기화 응답 최상단에 즉시 적용 안내 출력 | 다중 프로젝트·4세션 동시 운용 시 탭·창 혼선 원천 차단 |
+| `DEC-22` | **Phase 4 4세션 실전 파일럿 완료 및 `v3.0.1` 릴리즈** | `AI_Connect_v3_Pilot`에서 Claude 세션1(Head) ↔ Claude 세션2(Body, React+Vite SPA) ∥ Gemini(Body, `NanoBanana` 에셋) ∥ Codex(Body, 가짜 데이터 검증) 4세션 병렬 완주(REQ 20/20 누락 0, 충돌 0). 실전 이슈 3건(Codex `Playwright` MCP 미노출 폴백, Claude `chrome-devtools` 타임아웃 폴백, Head 검수 후 커밋 리마인더 1줄 필수) + `DEC-21`을 통합해 `v3.0.1` 정식 태그 배포 | 실전 검증 기반 현장 안정성 마감 및 최신 `v3.*` 자동 선택 실증 |
 
 ---
 
